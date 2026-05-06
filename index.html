@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Подписка | СССР VPN</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0a0e17;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            color: #eef2ff;
+            padding: 20px 16px 40px;
+            line-height: 1.4;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: rgba(18, 25, 40, 0.8);
+            backdrop-filter: blur(2px);
+            border-radius: 32px;
+            padding: 24px 20px;
+            border: 1px solid rgba(66, 99, 235, 0.25);
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.5);
+            margin-bottom: 24px;
+        }
+
+        .service-badge {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .vpn-title {
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            background: linear-gradient(135deg, #fff, #90a6ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .mtproxy-title {
+            font-size: 18px;
+            font-weight: 500;
+            color: #8f9bb5;
+        }
+
+        .status-row {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 12px;
+            margin-bottom: 12px;
+            background: #0f1420;
+            padding: 12px 16px;
+            border-radius: 24px;
+        }
+        .status-label {
+            color: #8f9bb5;
+            font-size: 14px;
+        }
+        .status-value {
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .active-badge {
+            background: #10b98120;
+            color: #2de0a5;
+            padding: 4px 12px;
+            border-radius: 40px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .username-block {
+            background: #0b0f18;
+            border-radius: 28px;
+            padding: 14px 20px;
+            margin: 16px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .username-label {
+            color: #8f9bb5;
+            font-size: 14px;
+        }
+        .username-name {
+            font-family: monospace;
+            font-size: 16px;
+            font-weight: 600;
+            background: #1e293b;
+            padding: 4px 12px;
+            border-radius: 40px;
+            letter-spacing: 0.3px;
+        }
+
+        .traffic-box {
+            background: #0f1420;
+            border-radius: 28px;
+            padding: 16px 20px;
+            margin: 16px 0;
+        }
+        .traffic-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            margin-bottom: 12px;
+            color: #9ca3cf;
+        }
+        .traffic-bar-bg {
+            background: #1e2a3a;
+            border-radius: 40px;
+            height: 8px;
+            overflow: hidden;
+        }
+        .traffic-bar-fill {
+            width: 100%;
+            background: linear-gradient(90deg, #3b82f6, #a855f7);
+            height: 8px;
+            border-radius: 40px;
+        }
+        .traffic-numbers {
+            margin-top: 12px;
+            text-align: right;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin: 28px 0 16px 0;
+            letter-spacing: -0.2px;
+        }
+
+        .install-step {
+            background: #0f1420;
+            border-radius: 28px;
+            padding: 20px;
+            margin-bottom: 18px;
+        }
+
+        .step-title {
+            font-weight: 600;
+            font-size: 17px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .step-desc {
+            color: #b9c3e6;
+            font-size: 14px;
+            margin-bottom: 16px;
+            line-height: 1.45;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #1e2a47;
+            padding: 12px 20px;
+            border-radius: 60px;
+            font-weight: 500;
+            font-size: 15px;
+            text-align: center;
+            text-decoration: none;
+            color: white;
+            border: 1px solid #2d3a60;
+            transition: 0.2s;
+            cursor: pointer;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        .btn-primary {
+            background: #2563eb;
+            border: none;
+            box-shadow: 0 2px 6px rgba(37,99,235,0.3);
+        }
+        .btn-primary:hover {
+            background: #1d4ed8;
+        }
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #3b4b76;
+        }
+
+        .copy-link {
+            background: #0b0f18;
+            border-radius: 20px;
+            padding: 12px 16px;
+            font-family: monospace;
+            font-size: 13px;
+            word-break: break-all;
+            margin: 12px 0;
+            border: 1px solid #2a3456;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+        .copy-btn {
+            background: #2d3a60;
+            border: none;
+            color: white;
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 36px;
+            font-size: 12px;
+            color: #4a567c;
+        }
+        hr {
+            border-color: #1e293b;
+            margin: 12px 0;
+        }
+        @media (max-width: 480px) {
+            body {
+                padding: 12px;
+            }
+            .card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- Карточка подписки -->
+    <div class="card">
+        <div class="service-badge">
+            <span class="vpn-title">СССР VPN</span>
+            <span class="mtproxy-title">by @amepnkaheq</span>
+        </div>
+
+        <div class="status-row">
+            <span class="status-label">Постоянная</span>
+            <span class="status-value"><span class="active-badge">● Активна</span></span>
+        </div>
+
+        <div class="username-block">
+            <span class="username-label">Имя пользователя</span>
+            <span class="username-name">SSSR_VPN</span>
+        </div>
+
+        <div class="status-row" style="justify-content: space-between;">
+            <span class="status-label">Статус</span>
+            <span class="status-value" style="color:#2de0a5;">Активен</span>
+        </div>
+
+        <div class="status-row" style="justify-content: space-between;">
+            <span class="status-label">Срок действия</span>
+            <span class="status-value">Навсегда</span>
+        </div>
+
+        <!-- Трафик -->
+        <div class="traffic-box">
+            <div class="traffic-header">
+                <span>Трафик</span>
+                <span>562.93 GiB / ∞</span>
+            </div>
+            <div class="traffic-bar-bg">
+                <div class="traffic-bar-fill"></div>
+            </div>
+            <div class="traffic-numbers">
+                Безлимитный · Израсходовано 562.93 GiB
+            </div>
+        </div>
+    </div>
+
+    <!-- РАЗДЕЛ УСТАНОВКА -->
+    <div class="section-title">📲 Установка</div>
+    
+    <div class="install-step">
+        <div class="step-title">📱 Установка приложения</div>
+        <div class="step-desc">Выберите версию для вашего устройства, нажмите на кнопку ниже и установите приложение.</div>
+        <button class="btn" id="fakeAppBtn" style="background:#1f2a48;">📥 Скачать приложение</button>
+        <div style="font-size: 12px; margin-top: 8px; color:#7b89b0;">※ В реальном использовании будет переход в магазин приложений</div>
+    </div>
+
+    <div class="install-step">
+        <div class="step-title">➕ Добавление подписки</div>
+        <div class="step-desc">Нажмите на кнопку ниже, чтобы добавить подписку</div>
+        <button class="btn btn-primary" id="addSubBtn">🔗 Добавить подписку</button>
+        <div id="subFeedback" style="font-size: 12px; margin-top: 10px; color:#a5b4fc;"></div>
+    </div>
+
+    <div class="install-step">
+        <div class="step-title">📋 Если подписка не добавилась</div>
+        <div class="step-desc">
+            Если после нажатия на кнопку ничего не произошло, добавьте подписку вручную. Нажмите на кнопку «Получить ссылку» в правом верхнем углу этой страницы, скопируйте ссылку. 
+            В приложении FlClashX перейдите в раздел «Файлы конфигурации», нажмите кнопку +, выберите URL, вставьте скопированную ссылку и нажмите «Отправить».
+        </div>
+        <div class="copy-link" id="subscriptionUrlBlock">
+            <code style="word-break:break-all;" id="subUrlText">https://pastefy.app/MQhgbpFa/raw</code>
+            <button class="copy-btn" id="copyUrlBtn">Копировать</button>
+        </div>
+    </div>
+
+    <div class="install-step">
+        <div class="step-title">🔌 Подключение и использование</div>
+        <div class="step-desc">
+            В разделе «Файлы конфигурации» выберите добавленный файл конфигурации. На панели управления в правом нижнем углу нажмите кнопку «Включить», затем включите переключатель рядом с TUN.
+            После запуска в разделе «Прокси» можно сменить подключённый сервер.
+        </div>
+        <button class="btn btn-outline" id="guideMockBtn">📖 Смотреть подробную инструкцию</button>
+    </div>
+
+    <footer>
+        <hr>
+        СССР VPN · Бессрочная подписка · Демонстрационная страница
+    </footer>
+</div>
+
+<script>
+    (function() {
+        // Оригинальная ссылка подписки
+        const SUB_URL = "https://pastefy.app/MQhgbpFa/raw";
+        const subUrlTextSpan = document.getElementById("subUrlText");
+        if(subUrlTextSpan) subUrlTextSpan.innerText = SUB_URL;
+
+        // Кнопка "Добавить подписку"
+        const addBtn = document.getElementById("addSubBtn");
+        const feedback = document.getElementById("subFeedback");
+        if(addBtn) {
+            addBtn.addEventListener("click", function(e) {
+                e.preventDefault();
+                try {
+                    window.location.href = SUB_URL;
+                    if(feedback) {
+                        feedback.innerHTML = "✅ Попытка открыть подписку. Если ничего не произошло, скопируйте ссылку вручную.";
+                        feedback.style.color = "#a5f7c0";
+                    }
+                } catch(err) {
+                    if(feedback) feedback.innerText = "⚠️ Не удалось открыть, скопируйте ссылку ниже вручную.";
+                }
+                setTimeout(() => {
+                    if(feedback) {
+                        feedback.innerHTML += "<br>📋 Нажмите «Копировать», чтобы скопировать ссылку вручную.";
+                    }
+                }, 500);
+            });
+        }
+
+        // Кнопка копирования URL
+        const copyBtn = document.getElementById("copyUrlBtn");
+        if(copyBtn) {
+            copyBtn.addEventListener("click", function() {
+                navigator.clipboard.writeText(SUB_URL).then(() => {
+                    const originalText = copyBtn.innerText;
+                    copyBtn.innerText = "Скопировано!";
+                    setTimeout(() => {
+                        copyBtn.innerText = originalText;
+                    }, 2000);
+                    if(feedback) feedback.innerText = "✅ Ссылка подписки скопирована!";
+                }).catch(() => {
+                    alert("Не удалось скопировать, выделите ссылку вручную");
+                });
+            });
+        }
+
+        // Кнопка "Скачать приложение"
+        const appBtn = document.getElementById("fakeAppBtn");
+        if(appBtn) {
+            appBtn.addEventListener("click", () => {
+                alert("Демо-режим: здесь был бы переход на страницу загрузки приложения.\nОригинальный сайт предлагает установить VPN-клиент.");
+            });
+        }
+
+        // Кнопка "Подробная инструкция"
+        const guideBtn = document.getElementById("guideMockBtn");
+        if(guideBtn) {
+            guideBtn.addEventListener("click", () => {
+                alert("Пошаговая инструкция:\n1. Установите FlClashX или другой клиент.\n2. Добавьте подписку по URL.\n3. Включите TUN-режим.\n4. Выберите сервер и пользуйтесь.");
+            });
+        }
+
+        // Кнопка "Получить ссылку" в правом верхнем углу
+        const header = document.querySelector(".service-badge");
+        if(header && !document.querySelector(".mock-get-link")) {
+            const getLinkDiv = document.createElement("div");
+            getLinkDiv.style.textAlign = "right";
+            getLinkDiv.style.marginTop = "8px";
+            getLinkDiv.innerHTML = '<span style="background:#1f2a48; padding:4px 12px; border-radius:40px; font-size:12px; cursor:pointer;" id="mockGetLinkBtn">🔗 Получить ссылку</span>';
+            header.after(getLinkDiv);
+            const getLinkBtn = document.getElementById("mockGetLinkBtn");
+            if(getLinkBtn) {
+                getLinkBtn.addEventListener("click", () => {
+                    navigator.clipboard.writeText(SUB_URL);
+                    alert("Ссылка подписки скопирована:\n" + SUB_URL);
+                });
+            }
+        }
+    })();
+</script>
+</body>
+</html>
